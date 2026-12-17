@@ -2,10 +2,6 @@
 import json
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -23,8 +19,7 @@ def lab16(rng):
     terms, changes = [], []
     for v, z in zip(D, f):
         residual = add(residual, v, -z)
-        # TODO term · See README.md for the exercise.
-        terms.append(todo("term"))
+        terms.append(z*dot(r, v))
         changes.append(-z*dot([1, -.75], v))
     return dict(terms=terms, residual=dot(residual, r), score=score, gap_changes=changes)
 
